@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  pipeline:
+    build: .
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import torch; print(torch.__version__)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    command: python main.py
